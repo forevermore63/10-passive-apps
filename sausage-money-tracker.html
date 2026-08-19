@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sausage Money Web Tracker</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; padding: 1rem; background: #fafaf9; }
+    input { width: 100%; padding: 0.5rem; margin: 0.4rem 0; box-sizing: border-box; }
+    button { background: #b45309; color: white; border: none; padding: 0.7rem 1.2rem; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 0.5rem; }
+    .total { font-size: 1.6rem; font-weight: 700; margin-top: 1rem; }
+    .note { font-size: 0.85rem; color: #57534e; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Sausage Money Web Tracker</h1>
+  <p>Track real streams (Stripe sessions, Academy, other).</p>
+  <label>Therapy sessions ($)</label>
+  <input id="sessions" type="number" value="0" step="0.01">
+  <label>Academy / digital ($)</label>
+  <input id="academy" type="number" value="0" step="0.01">
+  <label>Other / grants / residual ($)</label>
+  <input id="other" type="number" value="0" step="0.01">
+  <button onclick="calc()">Update Total</button>
+  <div class="total" id="total">Total: $0.00</div>
+  <p class="note">This is a local tracker only. Actual money is visible in your Stripe dashboard and bank. Crypto / NFT / meme positions should be tracked separately in a proper wallet or portfolio tool — high risk, no guarantees.</p>
+  <script>
+    function calc() {
+      const s = parseFloat(document.getElementById('sessions').value) || 0;
+      const a = parseFloat(document.getElementById('academy').value) || 0;
+      const o = parseFloat(document.getElementById('other').value) || 0;
+      document.getElementById('total').textContent = 'Total: $' + (s + a + o).toFixed(2);
+    }
+  </script>
+</body>
+</html>
