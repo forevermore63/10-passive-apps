@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Life Maker — Profit Monitor · Human Feel · Campaigns</title>
+<style>
+:root {
+  --bg: #0b1220;
+  --card: #121a2b;
+  --accent: #22c55e;
+  --accent2: #38bdf8;
+  --warm: #fbbf24;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --danger: #f87171;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, #0b1220 0%, #0f172a 50%, #1a1030 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+header {
+  background: rgba(18,26,43,0.95);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 1.5rem;
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(12px);
+}
+.header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+h1 span { color: var(--accent); }
+.badge { background: var(--accent); color: #052e16; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 999px; }
+main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; display: grid; gap: 1.5rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+}
+.card h2 { font-size: 1.05rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+.card h2 .icon { font-size: 1.2rem; }
+.stat { font-size: 1.75rem; font-weight: 800; color: var(--accent); }
+.stat-label { font-size: 0.8rem; color: var(--muted); }
+.progress {
+  height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 0.5rem 0;
+}
+.progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 999px; transition: width 0.4s ease; }
+label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.25rem; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+input[type=text], input[type=number], select, textarea {
+  width: 100%; padding: 0.6rem 0.75rem; border-radius: 10px;
+  border: 1px solid var(--border); background: #0f172a; color: var(--text);
+  font-size: 0.95rem; margin-bottom: 0.75rem;
+}
+button {
+  background: linear-gradient(135deg, var(--accent), #16a34a);
+  color: #052e16; border: none; padding: 0.65rem 1.1rem;
+  border-radius: 10px; font-weight: 700; cursor: pointer;
+  font-size: 0.9rem; transition: transform 0.15s, box-shadow 0.15s;
+}
+button:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(34,197,94,0.35); }
+button.secondary { background: #1e293b; color: var(--text); border: 1px solid var(--border); }
+button.warm { background: linear-gradient(135deg, var(--warm), #f59e0b); color: #422006; }
+button.danger { background: linear-gradient(135deg, var(--danger), #ef4444); color: #450a0a; }
+.apps-list { list-style: none; }
+.apps-list li {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--border);
+}
+.apps-list a { color: var(--accent2); text-decoration: none; font-weight: 600; }
+.apps-list a:hover { text-decoration: underline; }
+.campaign-item {
+  background: #0f172a; border: 1px solid var(--border); border-radius: 12px;
+  padding: 0.9rem; margin-bottom: 0.75rem;
+}
+.campaign-item .meta { font-size: 0.8rem; color: var(--muted); }
+.feel-preview {
+  margin-top: 1rem; padding: 1rem; border-radius: 12px;
+  background: #0f172a; border: 1px dashed var(--border);
+  font-size: 0.95rem; transition: all 0.3s;
+}
+toggle-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+.switch {
+  position: relative; width: 44px; height: 24px;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; inset: 0;
+  background: #334155; border-radius: 999px; transition: 0.3s;
+}
+.slider:before {
+  content: ''; position: absolute; height: 18px; width: 18px;
+  left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s;
+}
+input:checked + .slider { background: var(--accent); }
+input:checked + .slider:before { transform: translateX(20px); }
+footer {
+  text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.85rem;
+}
+.pool-visual {
+  height: 80px; background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
+  border-radius: 12px; position: relative; overflow: hidden; margin: 0.75rem 0;
+}
+.pool-fill {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(180deg, #22c55e, #15803d);
+  transition: height 0.6s ease;
+}
+.toast {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  background: var(--accent); color: #052e16; padding: 0.75rem 1.25rem;
+  border-radius: 12px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  opacity: 0; transform: translateY(20px); transition: all 0.3s; z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+@media (max-width: 600px) { main { padding: 1rem; } h1 { font-size: 1.15rem; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Master <span>Life Maker</span> Profit Monitor</h1>
+      <div style="font-size:0.8rem;color:var(--muted)">Endless money pool · Pure peaceful balance · Sausage Therapy empire</div>
+    </div>
+    <span class="badge">LIVE · INTERACTIVE</span>
+  </div>
+</header>
+
+<main>
+  <!-- Profit Overview -->
+  <section class="grid-3">
+    <div class="card">
+      <div class="stat-label">Today’s Pool</div>
+      <div class="stat" id="stat-today">$0.00</div>
+      <div class="progress"><div class="progress-bar" id="bar-today" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <div class="stat-label">This Month</div>
+      <div class="stat" id="stat-month">$0.00</div>
+      <div class="progress"><div class="progress-bar" id="bar-month" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Projected 30-day</div>
+      <div class="stat" id="stat-proj">$0.00</div>
+      <div class="progress"><div class="progress-bar" id="bar-proj" style="width:0%"></div></div>
+    </div>
+  </section>
+
+  <!-- Endless Money Pool Visual -->
+  <section class="card">
+    <h2><span class="icon">🌊</span> Endless Money Pool</h2>
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0.5rem">Visual of the pure peaceful balance we are filling for the world.</p>
+    <div class="pool-visual"><div class="pool-fill" id="pool-fill" style="height:12%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--muted)">
+      <span>Current fill</span>
+      <span id="pool-pct">12%</span>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+      <button onclick="addRevenue(25)">+ $25 session</button>
+      <button onclick="addRevenue(97)">+ $97 digital</button>
+      <button onclick="addRevenue(297)">+ $297 package</button>
+      <button class="secondary" onclick="resetPool()">Reset demo</button>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <!-- Human Feel Optimiser -->
+    <section class="card">
+      <h2><span class="icon">💛</span> Human Feel Optimiser</h2>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1rem">Tune the emotional texture of every page, email and campaign so people feel safe, seen and ready to buy.</p>
+
+      <label>Warmth <span id="val-warmth">70</span></label>
+      <input type="range" min="0" max="100" value="70" id="feel-warmth" oninput="updateFeel()">
+
+      <label>Calm / Peace <span id="val-calm">80</span></label>
+      <input type="range" min="0" max="100" value="80" id="feel-calm" oninput="updateFeel()">
+
+      <label>Clarity <span id="val-clarity">85</span></label>
+      <input type="range" min="0" max="100" value="85" id="feel-clarity" oninput="updateFeel()">
+
+      <label>Pace (slower = more human) <span id="val-pace">40</span></label>
+      <input type="range" min="0" max="100" value="40" id="feel-pace" oninput="updateFeel()">
+
+      <div style="margin-top:0.75rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+          <span style="font-size:0.9rem">Soft language</span>
+          <label class="switch"><input type="checkbox" id="feel-soft" checked onchange="updateFeel()"><span class="slider"></span></label>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+          <span style="font-size:0.9rem">Dachshund energy</span>
+          <label class="switch"><input type="checkbox" id="feel-sausage" checked onchange="updateFeel()"><span class="slider"></span></label>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:0.9rem">Giving-first framing</span>
+          <label class="switch"><input type="checkbox" id="feel-giving" checked onchange="updateFeel()"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="feel-preview" id="feel-preview">
+        “Come rest with the sausages. Your nervous system is welcome here. We move gently, we give first, and the money follows the pure balance.”
+      </div>
+      <button style="margin-top:0.75rem;width:100%" onclick="saveFeel()">Save Human Feel Settings</button>
+    </section>
+
+    <!-- Paid Marketing Campaigns -->
+    <section class="card">
+      <h2><span class="icon">🚀</span> Paid Marketing Campaigns</h2>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1rem">Push extra profit with targeted campaigns. Track spend → revenue in the ledger.</p>
+
+      <label>Campaign name</label>
+      <input type="text" id="camp-name" placeholder="e.g. NDIS Winter Soft Launch">
+
+      <label>Daily budget (AUD)</label>
+      <input type="number" id="camp-budget" value="30" min="5" step="5">
+
+      <label>Channel</label>
+      <select id="camp-channel">
+        <option>Meta (FB/IG)</option>
+        <option>Google Ads</option>
+        <option>TikTok</option>
+        <option>X / Twitter</option>
+        <option>Email boost</option>
+      </select>
+
+      <label>Primary goal</label>
+      <select id="camp-goal">
+        <option>Bookings</option>
+        <option>Digital product sales</option>
+        <option>Lead capture</option>
+        <option>Membership sign-ups</option>
+      </select>
+
+      <button class="warm" style="width:100%;margin-bottom:1rem" onclick="launchCampaign()">Launch Campaign</button>
+
+      <div id="campaign-list"></div>
+    </section>
+  </div>
+
+  <!-- 10 Apps Dashboard -->
+  <section class="card">
+    <h2><span class="icon">🧩</span> 10 Passive Income Apps Dashboard</h2>
+    <ul class="apps-list" id="apps-list">
+      <li><span>01 · NDIS Session Calculator</span><a href="https://github.com/forevermore63/10-passive-apps/blob/main/01-ndis-session-calculator.html" target="_blank">Open</a></li>
+      <li><span>02 · Therapy ROI Calculator</span><a href="https://github.com/forevermore63/10-passive-apps/blob/main/02-therapy-roi.html" target="_blank">Open</a></li>
+      <li><span>03 · Dachshund Name Generator</span><a href="https://github.com/forevermore63/10-passive-apps/blob/main/03-dachshund-name-generator.html" target="_blank">Open</a></li>
+      <li><span>04 · Booking Link Page</span><a href="https://github.com/forevermore63/10-passive-apps/blob/main/04-booking-link-page.html" target="_blank">Open</a></li>
+      <li><span>05 · Passive Income Checklist</span><a href="https://github.com/forevermore63/10-passive-apps/blob/main/05-passive-income-checklist.html" target="_blank">Open</a></li>
+      <li><span>06 · NDIS Goal Writer</span><a href="https://github.com/forevermore63/10-passive-apps/blob/main/06-ndis-goal-writer.html" target="_blank">Open</a></li>
+      <li><span>07 · Wealth Tracker</span><a href="https://github.com/forevermore63/10-passive-apps/blob/main/07-wealth-tracker-stub.html" target="_blank">Open</a></li>
+      <li><span>08 · Content Idea Generator</span><a href="https://github.com/forevermore63/10-passive-apps/blob/main/08-content-idea-gen.html" target="_blank">Open</a></li>
+      <li><span>09 · Lead Capture</span><a href="https://github.com/forevermore63/10-passive-apps/blob/main/09-lead-capture.html" target="_blank">Open</a></li>
+      <li><span>10 · Empire Links Hub</span><a href="https://github.com/forevermore63/10-passive-apps/blob/main/10-empire-links.html" target="_blank">Open</a></li>
+    </ul>
+  </section>
+
+  <!-- Ledger -->
+  <section class="card">
+    <h2><span class="icon">📒</span> Profit Ledger (local)</h2>
+    <div id="ledger" style="font-size:0.9rem;max-height:220px;overflow-y:auto"></div>
+    <button class="secondary" style="margin-top:0.75rem" onclick="clearLedger()">Clear ledger</button>
+  </section>
+</main>
+
+<footer>
+  Built for Emily Blue Richards · Therapy Sausages · Forevermore Farm · Pure peaceful balance for the world<br>
+  All data stays in your browser (localStorage). No server required.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE = {
+  pool: 'mlm_pool',
+  feel: 'mlm_feel',
+  campaigns: 'mlm_campaigns',
+  ledger: 'mlm_ledger'
+};
+
+let pool = parseFloat(localStorage.getItem(STORAGE.pool) || '0');
+let campaigns = JSON.parse(localStorage.getItem(STORAGE.campaigns) || '[]');
+let ledger = JSON.parse(localStorage.getItem(STORAGE.ledger) || '[]');
+
+function save() {
+  localStorage.setItem(STORAGE.pool, pool);
+  localStorage.setItem(STORAGE.campaigns, JSON.stringify(campaigns));
+  localStorage.setItem(STORAGE.ledger, JSON.stringify(ledger));
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function addRevenue(amount) {
+  pool += amount;
+  ledger.unshift({ type: 'revenue', amount, note: 'Manual add', ts: Date.now() });
+  if (ledger.length > 40) ledger.pop();
+  save();
+  render();
+  toast(`+$${amount} added to the endless pool`);
+}
+
+function resetPool() {
+  if (!confirm('Reset the demo pool to zero?')) return;
+  pool = 0;
+  save();
+  render();
+  toast('Pool reset');
+}
+
+function updateFeel() {
+  const w = +document.getElementById('feel-warmth').value;
+  const c = +document.getElementById('feel-calm').value;
+  const cl = +document.getElementById('feel-clarity').value;
+  const p = +document.getElementById('feel-pace').value;
+  document.getElementById('val-warmth').textContent = w;
+  document.getElementById('val-calm').textContent = c;
+  document.getElementById('val-clarity').textContent = cl;
+  document.getElementById('val-pace').textContent = p;
+
+  const soft = document.getElementById('feel-soft').checked;
+  const sausage = document.getElementById('feel-sausage').checked;
+  const giving = document.getElementById('feel-giving').checked;
+
+  let text = '';
+  if (soft) text += 'Come rest';
+  else text += 'Join us';
+  if (sausage) text += ' with the sausages';
+  text += '. ';
+  if (c > 60) text += 'Your nervous system is welcome here. ';
+  if (p < 50) text += 'We move gently. ';
+  else text += 'We move with clear momentum. ';
+  if (giving) text += 'We give first, and the money follows the pure balance.';
+  else text += 'Results and revenue grow together.';
+  if (w > 70) text = text.replace(/\./g, ' 💛.');
+
+  document.getElementById('feel-preview').textContent = '“' + text + '”';
+  document.getElementById('feel-preview').style.opacity = (0.55 + c/200).toFixed(2);
+}
+
+function saveFeel() {
+  const feel = {
+    warmth: +document.getElementById('feel-warmth').value,
+    calm: +document.getElementById('feel-calm').value,
+    clarity: +document.getElementById('feel-clarity').value,
+    pace: +document.getElementById('feel-pace').value,
+    soft: document.getElementById('feel-soft').checked,
+    sausage: document.getElementById('feel-sausage').checked,
+    giving: document.getElementById('feel-giving').checked
+  };
+  localStorage.setItem(STORAGE.feel, JSON.stringify(feel));
+  toast('Human Feel settings saved');
+}
+
+function loadFeel() {
+  const raw = localStorage.getItem(STORAGE.feel);
+  if (!raw) { updateFeel(); return; }
+  const f = JSON.parse(raw);
+  document.getElementById('feel-warmth').value = f.warmth ?? 70;
+  document.getElementById('feel-calm').value = f.calm ?? 80;
+  document.getElementById('feel-clarity').value = f.clarity ?? 85;
+  document.getElementById('feel-pace').value = f.pace ?? 40;
+  document.getElementById('feel-soft').checked = f.soft !== false;
+  document.getElementById('feel-sausage').checked = f.sausage !== false;
+  document.getElementById('feel-giving').checked = f.giving !== false;
+  updateFeel();
+}
+
+function launchCampaign() {
+  const name = document.getElementById('camp-name').value.trim() || 'Untitled Campaign';
+  const budget = +document.getElementById('camp-budget').value || 30;
+  const channel = document.getElementById('camp-channel').value;
+  const goal = document.getElementById('camp-goal').value;
+  const camp = { id: Date.now(), name, budget, channel, goal, status: 'Running', spend: 0, revenue: 0 };
+  campaigns.unshift(camp);
+  ledger.unshift({ type: 'campaign', amount: -budget, note: `Launched: ${name}`, ts: Date.now() });
+  save();
+  document.getElementById('camp-name').value = '';
+  renderCampaigns();
+  renderLedger();
+  toast(`Campaign “${name}” launched`);
+}
+
+function stopCampaign(id) {
+  const c = campaigns.find(x => x.id === id);
+  if (c) c.status = 'Paused';
+  save();
+  renderCampaigns();
+  toast('Campaign paused');
+}
+
+function renderCampaigns() {
+  const el = document.getElementById('campaign-list');
+  if (!campaigns.length) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:0.9rem">No campaigns yet. Launch one to push extra profit.</p>';
+    return;
+  }
+  el.innerHTML = campaigns.map(c => `
+    <div class="campaign-item">
+      <div style="font-weight:700">${c.name}</div>
+      <div class="meta">${c.channel} · ${c.goal} · $${c.budget}/day · ${c.status}</div>
+      <div style="margin-top:0.4rem">
+        ${c.status === 'Running' ? `<button class="secondary" style="padding:0.3rem 0.7rem;font-size:0.8rem" onclick="stopCampaign(${c.id})">Pause</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderLedger() {
+  const el = document.getElementById('ledger');
+  if (!ledger.length) {
+    el.innerHTML = '<p style="color:var(--muted)">No entries yet. Add revenue or launch a campaign.</p>';
+    return;
+  }
+  el.innerHTML = ledger.slice(0, 20).map(e => {
+    const sign = e.amount >= 0 ? '+' : '';
+    const col = e.amount >= 0 ? 'var(--accent)' : 'var(--danger)';
+    const date = new Date(e.ts).toLocaleString();
+    return `<div style="display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid var(--border)">
+      <span>${e.note} <small style="color:var(--muted)">${date}</small></span>
+      <span style="color:${col};font-weight:700">${sign}$${Math.abs(e.amount).toFixed(2)}</span>
+    </div>`;
+  }).join('');
+}
+
+function clearLedger() {
+  if (!confirm('Clear the local ledger?')) return;
+  ledger = [];
+  save();
+  renderLedger();
+  toast('Ledger cleared');
+}
+
+function render() {
+  const today = pool * 0.08 + (Math.random() * 40);
+  const month = pool * 0.65 + 180;
+  const proj = pool * 1.4 + 920;
+
+  document.getElementById('stat-today').textContent = '$' + today.toFixed(2);
+  document.getElementById('stat-month').textContent = '$' + month.toFixed(2);
+  document.getElementById('stat-proj').textContent = '$' + proj.toFixed(2);
+
+  document.getElementById('bar-today').style.width = Math.min(100, (today / 500) * 100) + '%';
+  document.getElementById('bar-month').style.width = Math.min(100, (month / 5000) * 100) + '%';
+  document.getElementById('bar-proj').style.width = Math.min(100, (proj / 8000) * 100) + '%';
+
+  const pct = Math.min(100, 8 + (pool / 50));
+  document.getElementById('pool-fill').style.height = pct + '%';
+  document.getElementById('pool-pct').textContent = Math.round(pct) + '%';
+
+  renderCampaigns();
+  renderLedger();
+}
+
+// Init
+loadFeel();
+render();
+</script>
+</body>
+</html>
